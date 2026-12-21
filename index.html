@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>羽川語録2026 - 漢字の読みクイズ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&family=Oswald:wght@500;700&family=Zen+Old+Mincho:wght@700;900&family=DotGothic16&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --main:#ff4fa3;
+    --sub:#ffc4e0;
+    --bg1:#fff1f8;
+    --bg2:#ffd9ec;
+    --text:#54213d;
+    --font:"M PLUS Rounded 1c",sans-serif;
+}
+
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:var(--font);
+    color:var(--text);
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    transition:background 1s,color .5s;
+}
+
+body.stage2{
+    --main:#9b64ff;
+    --sub:#d8c4ff;
+    --bg1:#eee4ff;
+    --bg2:#c9b3ff;
+    --text:#332054;
+    --font:"Oswald",sans-serif;
+}
+
+body.stage3{
+    --main:#ff5a42;
+    --sub:#ffb19c;
+    --bg1:#2a0b12;
+    --bg2:#671527;
+    --text:#fff0e9;
+    --font:"Zen Old Mincho",serif;
+}
+
+body.stage4{
+    --main:#50f5ff;
+    --sub:#a6ffff;
+    --bg1:#080b1e;
+    --bg2:#21154b;
+    --text:#f4ffff;
+    --font:"DotGothic16",sans-serif;
+}
+
+body.final-clear{
+    --main:#ffe45c;
+    --sub:#fff6ae;
+    --bg1:#170b2b;
+    --bg2:#451253;
+    --text:#fff9dd;
+}
+
+button,input{font-family:inherit;}
+button{cursor:pointer;}
+
+.background-effects{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    color:var(--main);
+    opacity:.5;
+    animation:floatStar linear infinite;
+}
+
+@keyframes floatStar{
+    from{transform:translateY(110vh) rotate(0deg);}
+    to{transform:translateY(-15vh) rotate(360deg);}
+}
+
+.container{
+    width:min(950px,94%);
+    margin:0 auto;
+    padding:25px 0 60px;
+    position:relative;
+    z-index:1;
+}
+
+header{
+    text-align:center;
+    margin-bottom:24px;
+}
+
+.logo{
+    font-size:clamp(26px,5vw,48px);
+    font-weight:900;
+    letter-spacing:3px;
+    text-shadow:0 5px 0 var(--sub);
+}
+
+.subtitle{
+    font-size:14px;
+    letter-spacing:4px;
+    opacity:.8;
+}
+
+.panel{
+    background:rgba(255,255,255,.85);
+    border:3px solid var(--main);
+    border-radius:24px;
+    box-shadow:0 10px 0 var(--sub),0 20px 40px rgba(0,0,0,.12);
+    padding:clamp(18px,4vw,35px);
+    color:#54213d;
+    transition:transform .2s;
+}
+
+body.stage3 .panel,
+body.stage4 .panel{
+    background:rgba(20,10,35,.9);
+    color:#fff;
+}
+
+#startScreen,#resultScreen{text-align:center;}
+#gameScreen{display:none;}
+
+.start-title{
+    font-size:clamp(28px,6vw,55px);
+    font-weight:900;
+    margin:20px 0;
+}
+
+.start-description{
+    line-height:2;
+    margin:25px auto;
+    max-width:600px;
+}
+
+.main-button{
+    border:0;
+    background:var(--main);
+    color:white;
+    font-size:22px;
+    font-weight:900;
+    padding:18px 45px;
+    border-radius:50px;
+    box-shadow:0 7px 0 var(--sub);
+    transition:.15s;
+}
+
+.main-button:hover{
+    transform:translateY(-3px);
+    filter:brightness(1.1);
+}
+
+.main-button:active{
+    transform:translateY(5px);
+    box-shadow:none;
+}
+
+.top-info{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.stage-label{
+    font-size:clamp(18px,4vw,28px);
+    font-weight:900;
+}
+
+.stage-name{
+    display:block;
+    font-size:13px;
+    letter-spacing:3px;
+}
+
+.info-badge{
+    background:var(--main);
+    color:white;
+    border-radius:30px;
+    padding:8px 15px;
+    font-weight:bold;
+}
+
+.progress-area{margin-bottom:20px;}
+
+.progress-text{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.progress-bar{
+    width:100%;
+    height:14px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    width:0;
+    height:100%;
+    background:var(--main);
+    transition:width .3s;
+}
+
+.timer-area{
+    text-align:center;
+    margin:25px 0;
+}
+
+.timer-number{
+    font-family:"Oswald",sans-serif;
+    font-size:clamp(45px,9vw,75px);
+    font-weight:700;
+    line-height:1;
+    color:var(--main);
+}
+
+.timer-caption{
+    font-size:13px;
+    letter-spacing:3px;
+}
+
+.timer-danger{
+    animation:dangerFlash .35s infinite alternate;
+}
+
+@keyframes dangerFlash{
+    from{opacity:1;transform:scale(1);}
+    to{opacity:.4;transform:scale(1.08);}
+}
+
+.question-box{
+    min-height:230px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    border-radius:20px;
+    background:linear-gradient(135deg,#fff,#ffe8f5);
+    border:2px solid var(--main);
+    margin:20px 0;
+    position:relative;
+    overflow:hidden;
+}
+
+body.stage3 .question-box,
+body.stage4 .question-box{
+    background:linear-gradient(135deg,#160d28,#321849);
+}
+
+.question-caption{
+    font-size:14px;
+    letter-spacing:4px;
+    opacity:.7;
+}
+
+.question-text{
+    font-size:clamp(38px,10vw,85px);
+    font-weight:900;
+    margin:20px 0;
+    letter-spacing:4px;
+    text-align:center;
+    word-break:break-word;
+    transition:.2s;
+}
+
+.question-shake{animation:shake .25s;}
+
+@keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-12px);}
+    75%{transform:translateX(12px);}
+}
+
+.answer-form{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.answer-input{
+    flex:1;
+    min-width:0;
+    padding:17px;
+    border-radius:15px;
+    border:2px solid var(--main);
+    font-size:22px;
+    outline:none;
+    text-align:center;
+}
+
+.answer-input:focus{box-shadow:0 0 0 4px var(--sub);}
+
+.answer-button{
+    background:var(--main);
+    color:white;
+    border:0;
+    border-radius:15px;
+    font-weight:900;
+    font-size:18px;
+    padding:0 25px;
+}
+
+.extra-buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+.sub-button{
+    border:2px solid var(--main);
+    background:white;
+    color:#54213d;
+    border-radius:15px;
+    padding:12px 25px;
+    font-size:16px;
+    font-weight:900;
+}
+
+.feedback{
+    min-height:45px;
+    text-align:center;
+    font-size:23px;
+    font-weight:900;
+    margin-top:15px;
+}
+
+.correct{color:#00a86b;}
+.wrong{color:#ff4141;}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.stat-box{
+    background:rgba(255,255,255,.65);
+    border:2px solid var(--sub);
+    border-radius:15px;
+    padding:15px 5px;
+    text-align:center;
+    color:#54213d;
+}
+
+.stat-title{font-size:12px;}
+.stat-number{font-size:25px;font-weight:900;}
+
+.stage-transition{
+    position:fixed;
+    inset:0;
+    background:var(--bg1);
+    z-index:20;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    flex-direction:column;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .5s;
+    color:var(--text);
+}
+
+.stage-transition.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.transition-title{
+    font-size:clamp(35px,8vw,80px);
+    font-weight:900;
+    animation:zoomIn .7s;
+}
+
+.transition-sub{
+    font-size:20px;
+    letter-spacing:5px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(.2);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.result-title{
+    font-size:clamp(35px,7vw,65px);
+    font-weight:900;
+}
+
+.result-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin:25px 0;
+}
+
+.result-item{
+    padding:20px;
+    border-radius:15px;
+    background:var(--sub);
+    color:#54213d;
+}
+
+.result-item strong{
+    display:block;
+    font-size:30px;
+}
+
+.title-award{
+    font-size:clamp(25px,5vw,42px);
+    font-weight:900;
+    color:var(--main);
+    margin:25px 0;
+    text-shadow:0 3px 0 var(--sub);
+}
+
+.missed-list{
+    text-align:left;
+    margin:25px 0;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+}
+
+.missed-list li{margin:10px 0;}
+
+.hidden{display:none !important;}
+
+@media(max-width:600px){
+    .answer-form{flex-direction:column;}
+    .answer-button{padding:15px;}
+    .stats{gap:5px;}
+    .stat-box{padding:10px 3px;}
+    .stat-number{font-size:20px;}
+    .question-box{min-height:180px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-effects" id="backgroundEffects"></div>
+
+<div class="container">
+
+<header>
+    <div class="logo">羽川語録 2026</div>
+    <div class="subtitle">漢字の読みクイズ</div>
+</header>
+
+<section class="panel" id="startScreen">
+
+    <div class="start-title">読めるものなら<br>読んでみろ。</div>
+
+    <p class="start-description">
+        全25問・4ステージ<br>
+        時間が経つほどBGMが加速する。<br>
+        間違えても時間内なら何度でも挑戦可能。<br>
+        FINAL STAGEを突破せよ。
+    </p>
+
+    <button class="main-button" id="startButton">GAME START</button>
+
+    <p style="font-size:12px;margin-top:20px;">
+        ※音声はゲーム開始時に有効になります
+    </p>
+</section>
+
+<section class="panel" id="gameScreen">
+
+    <div class="top-info">
+        <div class="stage-label">
+            <span class="stage-name" id="stageName">STAGE 1</span>
+            <span id="stageTitle">BEGINNER</span>
+        </div>
+
+        <div class="info-badge">
+            <span id="questionNumber">1 / 25</span>
+        </div>
+    </div>
+
+    <div class="progress-area">
+        <div class="progress-text">
+            <span>GAME PROGRESS</span>
+            <span id="progressPercent">0%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="timer-area">
+        <div class="timer-number" id="timerNumber">15.0</div>
+        <div class="timer-caption">SECONDS REMAINING</div>
+    </div>
+
+    <div class="question-box" id="questionBox">
+        <div class="question-caption">この読み方は？</div>
+        <div class="question-text" id="questionText">骨肉</div>
+    </div>
+
+    <form class="answer-form" id="answerForm">
+        <input
+            class="answer-input"
+            id="answerInput"
+            type="text"
+            autocomplete="off"
+            placeholder="読み方を入力"
+            aria-label="答え"
+        >
+        <button class="answer-button" type="submit">回答する</button>
+    </form>
+
+    <div class="extra-buttons">
+        <button class="sub-button" id="showAnswerButton">答えを見る</button>
+        <button class="sub-button" id="skipButton">スキップ</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <div class="stat-title">正解数</div>
+            <div class="stat-number" id="correctCount">0</div>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-title">ミス数</div>
+            <div class="stat-number" id="missCount">0</div>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-title">コンボ</div>
+            <div class="stat-number" id="comboCount">0</div>
+        </div>
+    </div>
+
+</section>
+
+<section class="panel hidden" id="resultScreen">
+
+    <div class="result-title" id="resultTitle">GAME CLEAR!</div>
+
+    <p id="resultMessage"></p>
+
+    <div class="title-award" id="secretTitle"></div>
+
+    <div class="result-grid">
+        <div class="result-item">
+            正解数
+            <strong id="resultCorrect">0 / 25</strong>
+        </div>
+
+        <div class="result-item">
+            ミス数
+            <strong id="resultMiss">0</strong>
+        </div>
+
+        <div class="result-item">
+            最高コンボ
+            <strong id="resultCombo">0</strong>
+        </div>
+
+        <div class="result-item">
+            クリアタイム
+            <strong id="resultTime">0秒</strong>
+        </div>
+    </div>
+
+    <div class="missed-list" id="missedList"></div>
+
+    <button class="main-button" id="retryButton">もう一度挑戦</button>
+
+</section>
+
+</div>
+
+<div class="stage-transition" id="stageTransition">
+    <div class="transition-title" id="transitionTitle">STAGE 2</div>
+    <div class="transition-sub" id="transitionSub">NEXT LEVEL</div>
+</div>
+
+<script>
+/* ===========================
+   問題データ 25問
+   =========================== */
+
+const QUESTION_BANK = [
+    {number:25, question:"メリケンサック", answer:"かじさっく"},
+    {number:24, question:"失礼失礼", answer:"いちれいいちれい"},
+    {number:23, question:"骨肉", answer:"ほねにく"},
+    {number:22, question:"下記", answer:"したき"},
+    {number:21, question:"冠婚葬祭", answer:"かんこんさいさい"},
+    {number:20, question:"末尾", answer:"すえび"},
+    {number:19, question:"呉市", answer:"ごし"},
+    {number:18, question:"王林", answer:"たまばやし"},
+    {number:17, question:"空庭", answer:"くうてい"},
+    {number:16, question:"武蔵坊弁慶", answer:"たけくらぼうべんけい"},
+    {number:15, question:"昼勤", answer:"ちゅうきん"},
+    {number:14, question:"卍解", answer:"まんじかい"},
+    {number:13, question:"神童", answer:"かみのかっぱ"},
+    {number:12, question:"吉川晃司", answer:"よりかわこうじ"},
+    {number:11, question:"岡山", answer:"おかざき"},
+    {number:10, question:"痕跡", answer:"つめあと"},
+    {number:9, question:"瀬戸内", answer:"せとないかい"},
+    {number:8, question:"一字一句", answer:"ひともじいっく"},
+    {number:7, question:"タコ糸", answer:"たこけい"},
+    {number:6, question:"賃借", answer:"ちんかり"},
+    {number:5, question:"GODZILLA", answer:"ごっどじんら"},
+    {number:4, question:"赤木剛憲", answer:"あかぎごうほう"},
+    {number:3, question:"シャトル", answer:"とみん"},
+    {number:2, question:"服部", answer:"ふくべ"},
+    {number:1, question:"近畿", answer:"いそべ"}
+];
+
+/* ===========================
+   ステージ設定
+   =========================== */
+
+const STAGES = [
+    {
+        start:0,
+        end:5,
+        name:"STAGE 1",
+        title:"BEGINNER",
+        className:"",
+        bpm:100,
+        style:0
+    },
+    {
+        start:6,
+        end:11,
+        name:"STAGE 2",
+        title:"CHALLENGER",
+        className:"stage2",
+        bpm:125,
+        style:1
+    },
+    {
+        start:12,
+        end:17,
+        name:"STAGE 3",
+        title:"DANGER ZONE",
+        className:"stage3",
+        bpm:150,
+        style:2
+    },
+    {
+        start:18,
+        end:24,
+        name:"FINAL STAGE",
+        title:"LAST BOSS",
+        className:"stage4",
+        bpm:180,
+        style:3
+    }
+];
+
+const QUESTION_TIME = 15;
+
+/* ===========================
+   ゲーム変数
+   =========================== */
+
+let currentIndex = 0;
+let timeLeft = QUESTION_TIME;
+let timerInterval = null;
+let gameStartedAt = 0;
+
+let correctCount = 0;
+let missCount = 0;
+let combo = 0;
+let maxCombo = 0;
+
+let questionMistakes = 0;
+let missedQuestions = [];
+
+let gameRunning = false;
+let questionLocked = false;
+
+let audioContext = null;
+let masterGain = null;
+let musicGain = null;
+let musicTimer = null;
+let currentStage = -1;
+
+/* ===========================
+   背景の星
+   =========================== */
+
+const effects = document.getElementById("backgroundEffects");
+
+for(let i=0;i<70;i++){
+    const star = document.createElement("div");
+    star.className = "star";
+    star.textContent = Math.random() > .5 ? "✦" : "♥";
+
+    star.style.left = Math.random()*100+"%";
+    star.style.fontSize = (8+Math.random()*20)+"px";
+    star.style.animationDuration = (8+Math.random()*18)+"s";
+    star.style.animationDelay = (-Math.random()*20)+"s";
+
+    effects.appendChild(star);
+}
+
+/* ===========================
+   BGMシステム
+   =========================== */
+
+function initAudio(){
+    if(audioContext) return;
+
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    masterGain = audioContext.createGain();
+    musicGain = audioContext.createGain();
+
+    musicGain.gain.value = 0.12;
+    masterGain.gain.value = 0.7;
+
+    musicGain.connect(masterGain);
+    masterGain.connect(audioContext.destination);
+}
+
+function playTone(freq,duration,type="square",volume=0.08){
+    if(!audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = freq;
+
+    gain.gain.setValueAtTime(volume,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime+duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(musicGain);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+duration);
+}
+
+function startMusic(stageIndex){
+    if(!audioContext) return;
+
+    stopMusic();
+
+    currentStage = stageIndex;
+
+    const stage = STAGES[stageIndex];
+
+    let beat = 0;
+    let nextBeatTime = audioContext.currentTime;
+
+    function scheduleBeat(){
+        if(!gameRunning || !audioContext) return;
+
+        const elapsed = QUESTION_TIME-timeLeft;
+        const acceleration = Math.min(1,elapsed/QUESTION_TIME);
+
+        const bpm = stage.bpm + acceleration*100;
+        const beatLength = 60/bpm;
+
+        const style = stage.style;
+
+        if(style===0){
+            const notes=[523,659,784,659,587,698,880,698];
+            playTone(notes[beat%notes.length],beatLength*.75,"triangle",.08);
+        }
+
+        if(style===1){
+            const notes=[440,554,659,880,659,554];
+            playTone(notes[beat%notes.length],beatLength*.65,"sawtooth",.045);
+            playTone(110,beatLength*.5,"square",.025);
+        }
+
+        if(style===2){
+            const notes=[220,277,330,415,330,277];
+            playTone(notes[beat%notes.length],beatLength*.6,"sawtooth",.07);
+            playTone(55,beatLength*.5,"square",.05);
+        }
+
+        if(style===3){
+            const notes=[196,247,294,370,440,370,294,247];
+            playTone(notes[beat%notes.length],beatLength*.5,"square",.07);
+            playTone(98,beatLength*.5,"sawtooth",.05);
+
+            if(timeLeft<=5){
+                playTone(784,beatLength*.3,"square",.035);
+            }
+        }
+
+        beat++;
+
+        nextBeatTime += beatLength;
+
+        const delay = Math.max(10,(nextBeatTime-audioContext.currentTime)*1000);
+
+        musicTimer=setTimeout(scheduleBeat,delay);
+    }
+
+    scheduleBeat();
+}
+
+function stopMusic(){
+    if(musicTimer){
+        clearTimeout(musicTimer);
+        musicTimer=null;
+    }
+}
+
+function playCorrectSound(){
+    playTone(880,.12,"sine",.15);
+    setTimeout(()=>playTone(1175,.18,"sine",.12),80);
+}
+
+function playWrongSound(){
+    playTone(180,.25,"sawtooth",.1);
+}
+
+/* ===========================
+   ゲーム開始
+   =========================== */
+
+document.getElementById("startButton").addEventListener("click",startGame);
+document.getElementById("retryButton").addEventListener("click",startGame);
+
+function startGame(){
+    initAudio();
+    audioContext.resume();
+
+    currentIndex=0;
+    correctCount=0;
+    missCount=0;
+    combo=0;
+    maxCombo=0;
+    missedQuestions=[];
+
+    gameStartedAt=Date.now();
+
+    gameRunning=true;
+    questionLocked=false;
+
+    document.body.className="";
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("gameScreen").style.display="block";
+
+    currentStage=-1;
+
+    showQuestion();
+}
+
+/* ===========================
+   問題表示
+   =========================== */
+
+function getStageIndex(index){
+    for(let i=0;i<STAGES.length;i++){
+        if(index>=STAGES[i].start && index<=STAGES[i].end){
+            return i;
+        }
+    }
+    return 3;
+}
+
+function showQuestion(){
+    if(currentIndex>=QUESTION_BANK.length){
+        finishGame();
+        return;
+    }
+
+    const stageIndex=getStageIndex(currentIndex);
+    const stage=STAGES[stageIndex];
+
+    if(stageIndex!==currentStage){
+        currentStage=stageIndex;
+
+        document.body.className=stage.className;
+
+        startMusic(stageIndex);
+
+        if(currentIndex!==0){
+            showStageTransition(stage);
+        }
+    }
+
+    const q=QUESTION_BANK[currentIndex];
+
+    document.getElementById("stageName").textContent=stage.name;
+    document.getElementById("stageTitle").textContent=stage.title;
+
+    document.getElementById("questionNumber").textContent=
+        (currentIndex+1)+" / "+QUESTION_BANK.length;
+
+    document.getElementById("questionText").textContent=q.question;
+
+    document.getElementById("progressPercent").textContent=
+        Math.floor(currentIndex/QUESTION_BANK.length*100)+"%";
+
+    document.getElementById("progressFill").style.width=
+        currentIndex/QUESTION_BANK.length*100+"%";
+
+    document.getElementById("correctCount").textContent=correctCount;
+    document.getElementById("missCount").textContent=missCount;
+    document.getElementById("comboCount").textContent=maxCombo;
+
+    document.getElementById("feedback").textContent="";
+    document.getElementById("feedback").className="feedback";
+
+    document.getElementById("answerInput").value="";
+    document.getElementById("answerInput").focus();
+
+    timeLeft=QUESTION_TIME;
+    questionMistakes=0;
+    questionLocked=false;
+
+    updateTimer();
+
+    clearInterval(timerInterval);
+
+    timerInterval=setInterval(()=>{
+        if(!gameRunning || questionLocked) return;
+
+        timeLeft-=0.1;
+
+        if(timeLeft<=0){
+            timeLeft=0;
+            updateTimer();
+            timeoutQuestion();
+            return;
+        }
+
+        updateTimer();
+    },100);
+}
+
+function showStageTransition(stage){
+    const transition=document.getElementById("stageTransition");
+
+    document.getElementById("transitionTitle").textContent=stage.name;
+    document.getElementById("transitionSub").textContent=stage.title;
+
+    transition.classList.add("active");
+
+    setTimeout(()=>{
+        transition.classList.remove("active");
+    },1200);
+}
+
+function updateTimer(){
+    const timer=document.getElementById("timerNumber");
+
+    timer.textContent=timeLeft.toFixed(1);
+
+    if(timeLeft<=5){
+        timer.classList.add("timer-danger");
+    }else{
+        timer.classList.remove("timer-danger");
+    }
+}
+
+/* ===========================
+   ひらがな・カタカナ統一
+   =========================== */
+
+function normalizeAnswer(text){
+    return text
+        .trim()
+        .normalize("NFKC")
+        .replace(/[ァ-ヶ]/g,character=>
+            String.fromCharCode(character.charCodeAt(0)-0x60)
+        )
+        .replace(/\s/g,"");
+}
+
+/* ===========================
+   回答判定
+   =========================== */
+
+document.getElementById("answerForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    if(!gameRunning || questionLocked) return;
+
+    const input=document.getElementById("answerInput").value;
+    const q=QUESTION_BANK[currentIndex];
+
+    if(input.trim()==="") return;
+
+    if(normalizeAnswer(input)===normalizeAnswer(q.answer)){
+        correctAnswer();
+    }else{
+        wrongAnswer();
+    }
+});
+
+function correctAnswer(){
+    questionLocked=true;
+
+    clearInterval(timerInterval);
+
+    correctCount++;
+    combo++;
+
+    maxCombo=Math.max(maxCombo,combo);
+
+    const feedback=document.getElementById("feedback");
+
+    feedback.textContent="正解！！";
+    feedback.className="feedback correct";
+
+    playCorrectSound();
+
+    if(combo>=5){
+        feedback.textContent="正解！！ "+combo+" COMBO!";
+    }
+
+    document.getElementById("correctCount").textContent=correctCount;
+    document.getElementById("comboCount").textContent=maxCombo;
+
+    document.getElementById("questionText").style.transform="scale(1.2)";
+
+    setTimeout(()=>{
+        document.getElementById("questionText").style.transform="scale(1)";
+        currentIndex++;
+        showQuestion();
+    },700);
+}
+
+function wrongAnswer(){
+    questionMistakes++;
+    missCount++;
+
+    combo=0;
+
+    playWrongSound();
+
+    const feedback=document.getElementById("feedback");
+
+    feedback.textContent="不正解！もう一度！";
+    feedback.className="feedback wrong";
+
+    const box=document.getElementById("questionBox");
+
+    box.classList.remove("question-shake");
+    void box.offsetWidth;
+    box.classList.add("question-shake");
+
+    document.getElementById("answerInput").value="";
+    document.getElementById("answerInput").focus();
+
+    document.getElementById("missCount").textContent=missCount;
+    document.getElementById("comboCount").textContent=maxCombo;
+}
+
+/* ===========================
+   答えを見る
+   =========================== */
+
+document.getElementById("showAnswerButton").addEventListener("click",()=>{
+    if(!gameRunning || questionLocked) return;
+
+    const q=QUESTION_BANK[currentIndex];
+
+    questionLocked=true;
+    clearInterval(timerInterval);
+
+    missedQuestions.push({
+        question:q.question,
+        answer:q.answer,
+        number:q.number,
+        reason:"答えを表示"
+    });
+
+    combo=0;
+
+    document.getElementById("feedback").textContent=
+        "正解："+q.answer;
+
+    document.getElementById("feedback").className="feedback wrong";
+
+    setTimeout(()=>{
+        currentIndex++;
+        showQuestion();
+    },1500);
+});
+
+/* ===========================
+   スキップ
+   =========================== */
+
+document.getElementById("skipButton").addEventListener("click",()=>{
+    if(!gameRunning || questionLocked) return;
+
+    const q=QUESTION_BANK[currentIndex];
+
+    questionLocked=true;
+    clearInterval(timerInterval);
+
+    missedQuestions.push({
+        question:q.question,
+        answer:q.answer,
+        number:q.number,
+        reason:"スキップ"
+    });
+
+    combo=0;
+
+    document.getElementById("feedback").textContent="SKIP！";
+    document.getElementById("feedback").className="feedback wrong";
+
+    setTimeout(()=>{
+        currentIndex++;
+        showQuestion();
+    },700);
+});
+
+/* ===========================
+   時間切れ
+   =========================== */
+
+function timeoutQuestion(){
+    if(questionLocked) return;
+
+    questionLocked=true;
+
+    clearInterval(timerInterval);
+
+    const q=QUESTION_BANK[currentIndex];
+
+    missedQuestions.push({
+        question:q.question,
+        answer:q.answer,
+        number:q.number,
+        reason:"時間切れ"
+    });
+
+    combo=0;
+
+    document.getElementById("feedback").textContent=
+        "TIME UP！ 正解："+q.answer;
+
+    document.getElementById("feedback").className="feedback wrong";
+
+    playWrongSound();
+
+    setTimeout(()=>{
+        currentIndex++;
+        showQuestion();
+    },1500);
+}
+
+/* ===========================
+   結果画面
+   =========================== */
+
+function finishGame(){
+    gameRunning=false;
+
+    clearInterval(timerInterval);
+    stopMusic();
+
+    document.getElementById("gameScreen").style.display="none";
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    const elapsed=(Date.now()-gameStartedAt)/1000;
+
+    document.getElementById("resultCorrect").textContent=
+        correctCount+" / "+QUESTION_BANK.length;
+
+    document.getElementById("resultMiss").textContent=missCount;
+    document.getElementById("resultCombo").textContent=maxCombo;
+
+    document.getElementById("resultTime").textContent=
+        elapsed.toFixed(1)+"秒";
+
+    document.getElementById("resultTitle").textContent=
+        correctCount===QUESTION_BANK.length
+        ?"GAME CLEAR！"
+        :"GAME FINISHED";
+
+    document.getElementById("resultMessage").textContent=
+        "最後まで挑戦お疲れ様！";
+
+    /* 称号判定 */
+
+    let title="";
+
+    if(correctCount<=5){
+        title="もっと配信みてよ！";
+    }else if(correctCount<=10){
+        title="勝手に一人で追試してて";
+    }else if(correctCount<=20){
+        title="見習い眷属";
+    }else if(correctCount<=24){
+        title="ふーん、わかってんじゃん";
+    }else{
+        title="ういの理解者";
+    }
+
+    document.getElementById("secretTitle").textContent=
+        "獲得称号："+title;
+
+    const list=document.getElementById("missedList");
+
+    if(missedQuestions.length===0){
+        list.innerHTML="<h3>全問クリア！</h3><p>時間切れ・スキップ・答え表示はありません。</p>";
+    }else{
+        list.innerHTML="<h3>未正解問題一覧</h3><ul>"+
+            missedQuestions.map(q=>
+                "<li>"+q.question+" → "+q.answer+"（"+q.reason+"）</li>"
+            ).join("")+
+            "</ul>";
+    }
+
+    if(correctCount===QUESTION_BANK.length){
+        document.body.className="final-clear";
+
+        playTone(523,.3,"sine",.15);
+        setTimeout(()=>playTone(659,.3,"sine",.15),200);
+        setTimeout(()=>playTone(784,.5,"sine",.15),400);
+    }
+}
+</script>
+
+</body>
+</html>
